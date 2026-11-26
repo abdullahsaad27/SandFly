@@ -39,8 +39,8 @@ class GeminiRestRequestPerformerTest {
 
   @Test
   fun latestAndNewerModelsGetTheMinimalThinkingLevel() {
-    assertEquals("minimal", thinkingConfig("gemini-flash-latest")?.getString("thinkingLevel"))
-    assertEquals("minimal", thinkingConfig("gemini-3.5-flash")?.getString("thinkingLevel"))
+    assertEquals("minimal", thinkingConfig("gemini-flash-lite-latest")?.getString("thinkingLevel"))
+    assertEquals("minimal", thinkingConfig("gemini-3.5-flash-lite")?.getString("thinkingLevel"))
   }
 
   @Test
@@ -55,7 +55,7 @@ class GeminiRestRequestPerformerTest {
 
   @Test
   fun theRequestItselfIsNotChanged() {
-    val copy = GeminiRestRequestPerformer.withLeastThinking(postData, "gemini-flash-latest")
+    val copy = GeminiRestRequestPerformer.withLeastThinking(postData, "gemini-flash-lite-latest")
     assertEquals(0, copy.getJSONObject("generationConfig").getInt("temperature"))
     assertFalse(postData.getJSONObject("generationConfig").has("thinkingConfig"))
   }

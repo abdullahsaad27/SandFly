@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">சிந்தனை நிலை</string>
+  <string name="ai_thinking_minimal">குறைந்தபட்சம்</string>
+  <string name="ai_thinking_low">குறைவு</string>
+  <string name="ai_thinking_medium">நடுத்தரம்</string>
+  <string name="ai_thinking_high">அதிகம்</string>
+  <string name="ai_thinking_xhigh">மிக அதிகம்</string>
+  <string name="ai_thinking_max">அதிகபட்சம்</string>
+</resources>

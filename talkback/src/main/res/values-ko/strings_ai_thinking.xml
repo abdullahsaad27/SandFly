@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">추론 수준</string>
+  <string name="ai_thinking_minimal">최소</string>
+  <string name="ai_thinking_low">낮음</string>
+  <string name="ai_thinking_medium">보통</string>
+  <string name="ai_thinking_high">높음</string>
+  <string name="ai_thinking_xhigh">매우 높음</string>
+  <string name="ai_thinking_max">최대</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Դատողության մակարդակ</string>
+  <string name="ai_thinking_minimal">Նվազագույն</string>
+  <string name="ai_thinking_low">Ցածր</string>
+  <string name="ai_thinking_medium">Միջին</string>
+  <string name="ai_thinking_high">Բարձր</string>
+  <string name="ai_thinking_xhigh">Շատ բարձր</string>
+  <string name="ai_thinking_max">Առավելագույն</string>
+</resources>

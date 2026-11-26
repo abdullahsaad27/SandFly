@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">سطح تفکر</string>
+  <string name="ai_thinking_minimal">حداقل</string>
+  <string name="ai_thinking_low">کم</string>
+  <string name="ai_thinking_medium">متوسط</string>
+  <string name="ai_thinking_high">زیاد</string>
+  <string name="ai_thinking_xhigh">خیلی زیاد</string>
+  <string name="ai_thinking_max">حداکثر</string>
+</resources>

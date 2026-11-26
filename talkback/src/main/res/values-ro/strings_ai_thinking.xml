@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Nivel de raționament</string>
+  <string name="ai_thinking_minimal">Minim</string>
+  <string name="ai_thinking_low">Scăzut</string>
+  <string name="ai_thinking_medium">Mediu</string>
+  <string name="ai_thinking_high">Ridicat</string>
+  <string name="ai_thinking_xhigh">Foarte ridicat</string>
+  <string name="ai_thinking_max">Maxim</string>
+</resources>

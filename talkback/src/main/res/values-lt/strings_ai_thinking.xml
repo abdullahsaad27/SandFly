@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Samprotavimo lygis</string>
+  <string name="ai_thinking_minimal">Minimalus</string>
+  <string name="ai_thinking_low">Žemas</string>
+  <string name="ai_thinking_medium">Vidutinis</string>
+  <string name="ai_thinking_high">Aukštas</string>
+  <string name="ai_thinking_xhigh">Labai aukštas</string>
+  <string name="ai_thinking_max">Maksimalus</string>
+</resources>

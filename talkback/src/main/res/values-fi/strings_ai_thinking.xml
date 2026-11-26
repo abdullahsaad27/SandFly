@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Päättelyn taso</string>
+  <string name="ai_thinking_minimal">Vähimmäistaso</string>
+  <string name="ai_thinking_low">Matala</string>
+  <string name="ai_thinking_medium">Keskitaso</string>
+  <string name="ai_thinking_high">Korkea</string>
+  <string name="ai_thinking_xhigh">Erittäin korkea</string>
+  <string name="ai_thinking_max">Enimmäistaso</string>
+</resources>

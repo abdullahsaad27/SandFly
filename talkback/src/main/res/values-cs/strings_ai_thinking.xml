@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Úroveň uvažování</string>
+  <string name="ai_thinking_minimal">Minimální</string>
+  <string name="ai_thinking_low">Nízká</string>
+  <string name="ai_thinking_medium">Střední</string>
+  <string name="ai_thinking_high">Vysoká</string>
+  <string name="ai_thinking_xhigh">Velmi vysoká</string>
+  <string name="ai_thinking_max">Maximální</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Niveli i arsyetimit</string>
+  <string name="ai_thinking_minimal">Minimal</string>
+  <string name="ai_thinking_low">I ulët</string>
+  <string name="ai_thinking_medium">Mesatar</string>
+  <string name="ai_thinking_high">I lartë</string>
+  <string name="ai_thinking_xhigh">Shumë i lartë</string>
+  <string name="ai_thinking_max">Maksimal</string>
+</resources>

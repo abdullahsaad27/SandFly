@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Ой жүгүртүү деңгээли</string>
+  <string name="ai_thinking_minimal">Эң төмөнкү</string>
+  <string name="ai_thinking_low">Төмөн</string>
+  <string name="ai_thinking_medium">Орто</string>
+  <string name="ai_thinking_high">Жогору</string>
+  <string name="ai_thinking_xhigh">Өтө жогору</string>
+  <string name="ai_thinking_max">Эң жогорку</string>
+</resources>

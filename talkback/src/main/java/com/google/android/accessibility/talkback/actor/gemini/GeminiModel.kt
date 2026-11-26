@@ -48,7 +48,11 @@ object GeminiModel {
     listOf("tts", "image", "live", "embedding", "audio", "transcribe", "robotics", "banana", "veo", "lyria")
 
   /** A model that can describe images, by its id and Google's name for it. */
-  data class Choice(val id: String, val name: String)
+  data class Choice(
+    val id: String,
+    val name: String,
+    val thinkingLevels: List<AiThinkingLevel> = emptyList(),
+  )
 
   /** The model the user chose, or an empty string for Automatic. */
   fun chosen(prefs: SharedPreferences): String = prefs.getString(PREF_KEY, null)?.trim().orEmpty()

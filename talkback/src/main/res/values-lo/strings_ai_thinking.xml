@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ລະດັບການຄິດ</string>
+  <string name="ai_thinking_minimal">ຕ່ຳສຸດ</string>
+  <string name="ai_thinking_low">ຕ່ຳ</string>
+  <string name="ai_thinking_medium">ປານກາງ</string>
+  <string name="ai_thinking_high">ສູງ</string>
+  <string name="ai_thinking_xhigh">ສູງຫຼາຍ</string>
+  <string name="ai_thinking_max">ສູງສຸດ</string>
+</resources>

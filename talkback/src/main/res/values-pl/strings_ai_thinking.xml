@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Poziom rozumowania</string>
+  <string name="ai_thinking_minimal">Minimalny</string>
+  <string name="ai_thinking_low">Niski</string>
+  <string name="ai_thinking_medium">Średni</string>
+  <string name="ai_thinking_high">Wysoki</string>
+  <string name="ai_thinking_xhigh">Bardzo wysoki</string>
+  <string name="ai_thinking_max">Maksymalny</string>
+</resources>

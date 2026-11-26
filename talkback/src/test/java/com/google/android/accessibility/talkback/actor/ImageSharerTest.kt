@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.actor
 
+import android.content.ContextWrapper
 import java.io.File
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
@@ -23,6 +24,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 class ImageSharerTest {
   @get:Rule val folder = TemporaryFolder()
@@ -80,5 +85,21 @@ class ImageSharerTest {
   @Test
   fun oldFiles_withNoListing_removesNone() {
     assertEquals(emptyList<File>(), ImageSharer.oldFiles(null))
+  }
+}
+
+/** The manifest registers the provider under the final APK's application ID. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class ImageSharerProviderTest {
+  @Test
+  fun sharingUsesTheVariantPackageThatOwnsTheGrant() {
+    val context = object : ContextWrapper(RuntimeEnvironment.getApplication()) {
+      override fun getPackageName(): String = "io.github.aaron_gh.sandfly.lfm3test"
+    }
+    assertEquals(
+      "io.github.aaron_gh.sandfly.lfm3test.providers.FileProvider",
+      ImageSharer.providerAuthority(context),
+    )
   }
 }

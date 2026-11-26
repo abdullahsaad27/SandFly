@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Raven sklepanja</string>
+  <string name="ai_thinking_minimal">Najnižja</string>
+  <string name="ai_thinking_low">Nizka</string>
+  <string name="ai_thinking_medium">Srednja</string>
+  <string name="ai_thinking_high">Visoka</string>
+  <string name="ai_thinking_xhigh">Zelo visoka</string>
+  <string name="ai_thinking_max">Najvišja</string>
+</resources>

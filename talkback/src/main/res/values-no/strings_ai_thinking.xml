@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Resonneringsnivå</string>
+  <string name="ai_thinking_minimal">Minimalt</string>
+  <string name="ai_thinking_low">Lavt</string>
+  <string name="ai_thinking_medium">Middels</string>
+  <string name="ai_thinking_high">Høyt</string>
+  <string name="ai_thinking_xhigh">Svært høyt</string>
+  <string name="ai_thinking_max">Maksimalt</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">רמת החשיבה</string>
+  <string name="ai_thinking_minimal">מזערית</string>
+  <string name="ai_thinking_low">נמוכה</string>
+  <string name="ai_thinking_medium">בינונית</string>
+  <string name="ai_thinking_high">גבוהה</string>
+  <string name="ai_thinking_xhigh">גבוהה מאוד</string>
+  <string name="ai_thinking_max">מרבית</string>
+</resources>

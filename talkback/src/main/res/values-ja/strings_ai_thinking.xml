@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">思考レベル</string>
+  <string name="ai_thinking_minimal">最小</string>
+  <string name="ai_thinking_low">低</string>
+  <string name="ai_thinking_medium">中</string>
+  <string name="ai_thinking_high">高</string>
+  <string name="ai_thinking_xhigh">非常に高い</string>
+  <string name="ai_thinking_max">最大</string>
+</resources>

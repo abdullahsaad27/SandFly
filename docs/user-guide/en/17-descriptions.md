@@ -198,15 +198,11 @@ The model loads on the first request and runs in its own process. Before it load
 
 ### Model settings {#descriptions-model-settings}
 
-**Thinking level** is in **AI services**. **Automatic** keeps SandFly's existing model settings.
-**Off, or minimum if required** turns thinking off where available and requests the lowest
-supported level where thinking is required. **Low**, **Medium**, and **High** request increasing
-amounts of reasoning when the model can control it. Some models offer only an on/off switch
-or fewer levels. The setting applies to the local Gemma 4 and experimental LFM3-VL 2B models, as well
-as supported models on Gemini, OpenAI, OpenRouter, Ollama, Claude, Mistral, Groq, DeepSeek, Qwen and
-Kimi. LFM3-VL 2B supports switching thinking off. Its current model file uses the same thinking
-mode for **Low**, **Medium**, and **High**. Models without a known thinking control use their
-usual settings. The setting takes effect on the next description.
+**Thinking level** is in **AI services** when the model in use has a supported thinking control.
+**Automatic** uses SandFly's normal settings. **Off** is available when thinking can be disabled.
+The other choices are the modes and levels supported by the model. LFM3‑VL 2B offers **Off** and
+**On**. For OpenRouter, choose a model from the service's model list so SandFly can read its
+supported levels. The setting takes effect on the next description.
 
 These two settings are in **AI services** and in **Typing** > **Dictation**, and apply to on-device AI models and to the speech recognition models of dictation:
 

@@ -68,7 +68,9 @@ internal class AiServiceRequestPerformer(context: Context) {
     val chatRequest =
       try {
         AiService.toChatRequest(geminiRequest, model).also {
-          AiThinkingLevel.read(prefs).applyToChat(it, provider, model)
+          val routerLevels = if (provider == AiProvider.OPENROUTER)
+            AiThinkingLevel.routerLevels(prefs, model) else emptyList()
+          AiThinkingLevel.read(prefs).applyToChat(it, provider, model, routerLevels)
         }
       } catch (e: JSONException) {
         failLater(callback, GeminiFailure.other("Could not make the request: $e"))

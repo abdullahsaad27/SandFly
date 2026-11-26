@@ -9,11 +9,9 @@
       android:order="0"
       android:title="@string/title_pref_ai_provider" />
   <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
-      android:defaultValue="auto"
-      android:entries="@array/pref_ai_thinking_level_entries"
-      android:entryValues="@array/pref_ai_thinking_level_values"
       android:key="pref_ai_thinking_level"
       android:order="90"
+      android:persistent="false"
       android:summary="%s"
       android:title="@string/title_pref_ai_thinking_level" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference

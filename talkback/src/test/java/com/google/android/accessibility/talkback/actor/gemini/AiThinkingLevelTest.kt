@@ -39,19 +39,22 @@ class AiThinkingLevelTest {
     val lfm = checkNotNull(LocalModel.fromId("lfm3-vl-2b"))
     assertEquals("Red", lfm.finalAnswer("The circle is red.</think> Red"))
     assertEquals("Red", lfm.finalAnswer("Red"))
+    assertEquals(listOf(AiThinkingLevel.OFF, AiThinkingLevel.ON), AiThinkingLevel.localLevels(lfm))
     assertFalse(lfm.supportsThinkingBudget)
     val gemma = checkNotNull(LocalModel.fromId("e2b"))
     assertEquals("A literal </think> tag", gemma.finalAnswer("A literal </think> tag"))
   }
 
   @Test
-  fun geminiOffUsesZeroBudgetOrTheSupportedMinimum() {
+  fun geminiOffRequiresARealOffSetting() {
     val off = AiThinkingLevel.OFF
     assertEquals(0, off.geminiConfig("gemini-2.5-flash")?.getInt("thinkingBudget"))
-    assertEquals(128, off.geminiConfig("gemini-2.5-pro")?.getInt("thinkingBudget"))
-    assertEquals("low", off.geminiConfig("gemini-3.1-pro-preview")?.getString("thinkingLevel"))
-    assertEquals("minimal", off.geminiConfig("gemini-3-flash-preview")?.getString("thinkingLevel"))
-    assertEquals("minimal", off.geminiConfig(GeminiModel.FALLBACK)?.getString("thinkingLevel"))
+    assertNull(off.geminiConfig("gemini-2.5-pro"))
+    assertNull(off.geminiConfig("gemini-3.1-pro-preview"))
+    assertNull(off.geminiConfig("gemini-3-flash-preview"))
+    assertEquals("minimal",
+      AiThinkingLevel.MINIMAL.geminiConfig(GeminiModel.FALLBACK)?.getString("thinkingLevel"))
+    assertNull(AiThinkingLevel.MEDIUM.geminiConfig("gemini-3-pro-preview"))
     assertNull(off.geminiConfig("gemini-2.0-flash"))
   }
 
@@ -69,8 +72,10 @@ class AiThinkingLevelTest {
     val openAi = JSONObject()
     off.applyToChat(openAi, AiProvider.OPENAI, "gpt-5.4")
     assertEquals("none", openAi.getString("reasoning_effort"))
-    off.applyToChat(openAi, AiProvider.OPENAI, "gpt-5")
-    assertEquals("low", openAi.getString("reasoning_effort"))
+    val mandatory = JSONObject()
+    off.applyToChat(mandatory, AiProvider.OPENAI, "gpt-5")
+    assertEquals(0, mandatory.length())
+    assertFalse(AiThinkingLevel.OFF in AiThinkingLevel.cloudLevels(AiProvider.OPENAI, "gpt-5"))
 
     val deepSeek = JSONObject()
     off.applyToChat(deepSeek, AiProvider.DEEPSEEK, "deepseek-flash")
@@ -82,8 +87,27 @@ class AiThinkingLevelTest {
     assertFalse(qwen.getBoolean("enable_thinking"))
     assertFalse(qwen.has("thinking_budget"))
 
-    val router = JSONObject()
-    AiThinkingLevel.MEDIUM.applyToChat(router, AiProvider.OPENROUTER, "provider/model")
-    assertEquals("medium", router.getJSONObject("reasoning").getString("effort"))
+    val deepSeekMedium = JSONObject()
+    AiThinkingLevel.MEDIUM.applyToChat(deepSeekMedium, AiProvider.DEEPSEEK, "deepseek-flash")
+    assertEquals(0, deepSeekMedium.length())
+  }
+
+  @Test
+  fun routerUsesTheModelListAndHidesOffForMandatoryThinking() {
+    val model = AiModels.parse(
+      """{"data":[{"id":"google/gemini-3.5-flash","reasoning":{
+        "supported_efforts":["high","minimal"],"mandatory":true
+      }}]}""",
+      AiProvider.OPENROUTER,
+    ).single()
+    val levels = model.thinkingLevels
+    assertEquals(listOf(AiThinkingLevel.MINIMAL, AiThinkingLevel.HIGH), levels)
+    val body = JSONObject()
+    AiThinkingLevel.OFF.applyToChat(body, AiProvider.OPENROUTER, model.id, levels)
+    AiThinkingLevel.MEDIUM.applyToChat(body, AiProvider.OPENROUTER, model.id, levels)
+    assertEquals(0, body.length())
+    AiThinkingLevel.HIGH.applyToChat(body, AiProvider.OPENROUTER, model.id, levels)
+    assertEquals("high", body.getJSONObject("reasoning").getString("effort"))
+    assertEquals(emptyList<AiThinkingLevel>(), AiThinkingLevel.cloudLevels(AiProvider.OPENROUTER, model.id))
   }
 }

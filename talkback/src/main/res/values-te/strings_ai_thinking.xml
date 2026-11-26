@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ఆలోచన స్థాయి</string>
+  <string name="ai_thinking_minimal">కనిష్ఠం</string>
+  <string name="ai_thinking_low">తక్కువ</string>
+  <string name="ai_thinking_medium">మధ్యస్థం</string>
+  <string name="ai_thinking_high">ఎక్కువ</string>
+  <string name="ai_thinking_xhigh">చాలా ఎక్కువ</string>
+  <string name="ai_thinking_max">గరిష్ఠం</string>
+</resources>

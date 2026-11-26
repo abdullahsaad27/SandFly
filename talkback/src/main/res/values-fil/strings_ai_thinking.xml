@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Antas ng pangangatwiran</string>
+  <string name="ai_thinking_minimal">Pinakamababa</string>
+  <string name="ai_thinking_low">Mababa</string>
+  <string name="ai_thinking_medium">Katamtaman</string>
+  <string name="ai_thinking_high">Mataas</string>
+  <string name="ai_thinking_xhigh">Napakataas</string>
+  <string name="ai_thinking_max">Pinakamataas</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ചിന്തയുടെ നില</string>
+  <string name="ai_thinking_minimal">ഏറ്റവും കുറവ്</string>
+  <string name="ai_thinking_low">കുറഞ്ഞത്</string>
+  <string name="ai_thinking_medium">ഇടത്തരം</string>
+  <string name="ai_thinking_high">ഉയർന്നത്</string>
+  <string name="ai_thinking_xhigh">വളരെ ഉയർന്നത്</string>
+  <string name="ai_thinking_max">പരമാവധി</string>
+</resources>

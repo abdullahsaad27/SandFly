@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">વિચારનું સ્તર</string>
+  <string name="ai_thinking_minimal">ન્યૂનતમ</string>
+  <string name="ai_thinking_low">નીચું</string>
+  <string name="ai_thinking_medium">મધ્યમ</string>
+  <string name="ai_thinking_high">ઊંચું</string>
+  <string name="ai_thinking_xhigh">ખૂબ ઊંચું</string>
+  <string name="ai_thinking_max">મહત્તમ</string>
+</resources>

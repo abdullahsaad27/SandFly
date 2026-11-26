@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Arrazoitze-maila</string>
+  <string name="ai_thinking_minimal">Gutxienekoa</string>
+  <string name="ai_thinking_low">Baxua</string>
+  <string name="ai_thinking_medium">Ertaina</string>
+  <string name="ai_thinking_high">Altua</string>
+  <string name="ai_thinking_xhigh">Oso altua</string>
+  <string name="ai_thinking_max">Gehienezkoa</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">የአስተሳሰብ ደረጃ</string>
+  <string name="ai_thinking_minimal">አነስተኛ</string>
+  <string name="ai_thinking_low">ዝቅተኛ</string>
+  <string name="ai_thinking_medium">መካከለኛ</string>
+  <string name="ai_thinking_high">ከፍተኛ</string>
+  <string name="ai_thinking_xhigh">በጣም ከፍተኛ</string>
+  <string name="ai_thinking_max">ከፍተኛው</string>
+</resources>

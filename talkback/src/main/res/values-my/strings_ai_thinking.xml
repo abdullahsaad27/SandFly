@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">စဉ်းစားဆင်ခြင်မှုအဆင့်</string>
+  <string name="ai_thinking_minimal">အနည်းဆုံး</string>
+  <string name="ai_thinking_low">နိမ့်</string>
+  <string name="ai_thinking_medium">အလယ်အလတ်</string>
+  <string name="ai_thinking_high">မြင့်</string>
+  <string name="ai_thinking_xhigh">အလွန်မြင့်</string>
+  <string name="ai_thinking_max">အမြင့်ဆုံး</string>
+</resources>

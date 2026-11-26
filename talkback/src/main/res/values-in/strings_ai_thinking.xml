@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Tingkat penalaran</string>
+  <string name="ai_thinking_minimal">Minimal</string>
+  <string name="ai_thinking_low">Rendah</string>
+  <string name="ai_thinking_medium">Sedang</string>
+  <string name="ai_thinking_high">Tinggi</string>
+  <string name="ai_thinking_xhigh">Sangat tinggi</string>
+  <string name="ai_thinking_max">Maksimal</string>
+</resources>

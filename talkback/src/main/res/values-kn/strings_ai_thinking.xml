@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ಚಿಂತನೆಯ ಮಟ್ಟ</string>
+  <string name="ai_thinking_minimal">ಕನಿಷ್ಠ</string>
+  <string name="ai_thinking_low">ಕಡಿಮೆ</string>
+  <string name="ai_thinking_medium">ಮಧ್ಯಮ</string>
+  <string name="ai_thinking_high">ಹೆಚ್ಚು</string>
+  <string name="ai_thinking_xhigh">ಅತಿ ಹೆಚ್ಚು</string>
+  <string name="ai_thinking_max">ಗರಿಷ್ಠ</string>
+</resources>

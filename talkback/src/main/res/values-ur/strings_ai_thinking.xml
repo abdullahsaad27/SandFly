@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">سوچنے کی سطح</string>
+  <string name="ai_thinking_minimal">کم سے کم</string>
+  <string name="ai_thinking_low">کم</string>
+  <string name="ai_thinking_medium">درمیانی</string>
+  <string name="ai_thinking_high">زیادہ</string>
+  <string name="ai_thinking_xhigh">بہت زیادہ</string>
+  <string name="ai_thinking_max">زیادہ سے زیادہ</string>
+</resources>

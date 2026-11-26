@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Kiwango cha kufikiri</string>
+  <string name="ai_thinking_minimal">Cha chini kabisa</string>
+  <string name="ai_thinking_low">Cha chini</string>
+  <string name="ai_thinking_medium">Cha wastani</string>
+  <string name="ai_thinking_high">Cha juu</string>
+  <string name="ai_thinking_xhigh">Cha juu sana</string>
+  <string name="ai_thinking_max">Cha juu kabisa</string>
+</resources>

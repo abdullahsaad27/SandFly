@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Resonemangsnivå</string>
+  <string name="ai_thinking_minimal">Minimal</string>
+  <string name="ai_thinking_low">Låg</string>
+  <string name="ai_thinking_medium">Medelhög</string>
+  <string name="ai_thinking_high">Hög</string>
+  <string name="ai_thinking_xhigh">Mycket hög</string>
+  <string name="ai_thinking_max">Maximal</string>
+</resources>

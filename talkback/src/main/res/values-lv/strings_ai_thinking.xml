@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Spriešanas līmenis</string>
+  <string name="ai_thinking_minimal">Minimāls</string>
+  <string name="ai_thinking_low">Zems</string>
+  <string name="ai_thinking_medium">Vidējs</string>
+  <string name="ai_thinking_high">Augsts</string>
+  <string name="ai_thinking_xhigh">Ļoti augsts</string>
+  <string name="ai_thinking_max">Maksimāls</string>
+</resources>

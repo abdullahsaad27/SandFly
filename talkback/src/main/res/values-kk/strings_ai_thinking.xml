@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Пайымдау деңгейі</string>
+  <string name="ai_thinking_minimal">Ең төменгі</string>
+  <string name="ai_thinking_low">Төмен</string>
+  <string name="ai_thinking_medium">Орташа</string>
+  <string name="ai_thinking_high">Жоғары</string>
+  <string name="ai_thinking_xhigh">Өте жоғары</string>
+  <string name="ai_thinking_max">Ең жоғары</string>
+</resources>

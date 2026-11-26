@@ -235,7 +235,9 @@ class AiProviderFragment : TalkbackBaseFragment() {
         if (which == 0) {
           askModel()
         } else {
-          provider.setModel(prefs, models[which - 1].id)
+          val model = models[which - 1]
+          if (provider == AiProvider.OPENROUTER) AiThinkingLevel.rememberRouterLevels(prefs, model)
+          provider.setModel(prefs, model.id)
           // As when the model is typed: a service set up now is used if none in use is.
           AiProvider.afterSetUpChanged(prefs, provider)
           build()

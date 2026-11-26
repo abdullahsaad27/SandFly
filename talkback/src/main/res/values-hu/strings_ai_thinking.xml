@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">A gondolkodás szintje</string>
+  <string name="ai_thinking_minimal">Minimális</string>
+  <string name="ai_thinking_low">Alacsony</string>
+  <string name="ai_thinking_medium">Közepes</string>
+  <string name="ai_thinking_high">Magas</string>
+  <string name="ai_thinking_xhigh">Nagyon magas</string>
+  <string name="ai_thinking_max">Maximális</string>
+</resources>

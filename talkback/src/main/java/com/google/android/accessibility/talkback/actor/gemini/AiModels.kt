@@ -68,7 +68,7 @@ object AiModels {
           if (out.size() > MAX_LIST_BYTES) throw IOException("The list is too long")
           out.toByteArray().decodeToString()
         }
-      return parse(body)
+      return parse(body, provider)
     } finally {
       connection.disconnect()
     }
@@ -76,7 +76,7 @@ object AiModels {
 
   /** The chat models in a list of models, `{"data": [{"id": ...}]}`, as these services give it. */
   @Throws(IOException::class)
-  fun parse(body: String): List<GeminiModel.Choice> =
+  fun parse(body: String, provider: AiProvider? = null): List<GeminiModel.Choice> =
     try {
       val data = JSONObject(body).optJSONArray("data") ?: return emptyList()
       (0 until data.length())
@@ -85,7 +85,9 @@ object AiModels {
           val id = model.optString("id")
           if (id.isEmpty() || NOT_FOR_CHAT.any { it in id.lowercase() }) return@mapNotNull null
           val name = model.optString("display_name").ifBlank { model.optString("name") }.ifBlank { id }
-          GeminiModel.Choice(id, name)
+          val levels = if (provider == AiProvider.OPENROUTER)
+            AiThinkingLevel.routerLevels(model.optJSONObject("reasoning")) else emptyList()
+          GeminiModel.Choice(id, name, levels)
         }
         .distinctBy { it.id }
         .take(MAX_MODELS)

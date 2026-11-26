@@ -19,11 +19,14 @@ package com.google.android.accessibility.talkback.actor.gemini
 import android.content.Context
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.edit
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
@@ -91,6 +94,28 @@ object AiProviderPreferences {
     val context = fragment.context ?: return
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val active = AiProvider.active(prefs)
+    fragment.findPreference<ListPreference>(AiThinkingLevel.PREF_KEY)?.let { row ->
+      val models = LocalModelManager.get(context)
+      val levels = if (models.answersRequests()) {
+        AiThinkingLevel.localLevels(models.activeModel())
+      } else {
+        val model = if (active == AiProvider.GEMINI) GeminiModel.chain(prefs).first()
+          else active.model(prefs)
+        val routerLevels = if (active == AiProvider.OPENROUTER)
+          AiThinkingLevel.routerLevels(prefs, model) else emptyList()
+        AiThinkingLevel.cloudLevels(active, model, routerLevels)
+      }
+      row.isVisible = levels.isNotEmpty()
+      val choices = listOf(AiThinkingLevel.AUTO) + levels
+      row.entries = choices.map { context.getText(it.label) }.toTypedArray()
+      row.entryValues = choices.map { it.id }.toTypedArray()
+      row.value = AiThinkingLevel.read(prefs).takeIf { it in choices }?.id ?: AiThinkingLevel.AUTO.id
+      row.setOnPreferenceChangeListener { _, value ->
+        val choice = choices.find { it.id == value } ?: return@setOnPreferenceChangeListener false
+        prefs.edit { putString(AiThinkingLevel.PREF_KEY, choice.id) }
+        true
+      }
+    }
     fragment.findPreference<Preference>(KEY_CHOICE)?.summary =
       if (active.isReady(prefs)) context.getString(active.label)
       else context.getString(R.string.ai_provider_chosen_not_ready, context.getString(active.label))

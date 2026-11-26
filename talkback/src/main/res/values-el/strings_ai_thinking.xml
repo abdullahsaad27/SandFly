@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Επίπεδο συλλογισμού</string>
+  <string name="ai_thinking_minimal">Ελάχιστο</string>
+  <string name="ai_thinking_low">Χαμηλό</string>
+  <string name="ai_thinking_medium">Μεσαίο</string>
+  <string name="ai_thinking_high">Υψηλό</string>
+  <string name="ai_thinking_xhigh">Πολύ υψηλό</string>
+  <string name="ai_thinking_max">Μέγιστο</string>
+</resources>

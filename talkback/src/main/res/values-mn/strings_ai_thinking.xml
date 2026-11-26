@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Эргэцүүллийн түвшин</string>
+  <string name="ai_thinking_minimal">Хамгийн бага</string>
+  <string name="ai_thinking_low">Бага</string>
+  <string name="ai_thinking_medium">Дунд</string>
+  <string name="ai_thinking_high">Өндөр</string>
+  <string name="ai_thinking_xhigh">Маш өндөр</string>
+  <string name="ai_thinking_max">Хамгийн их</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Denkvlak</string>
+  <string name="ai_thinking_minimal">Minimaal</string>
+  <string name="ai_thinking_low">Laag</string>
+  <string name="ai_thinking_medium">Medium</string>
+  <string name="ai_thinking_high">Hoog</string>
+  <string name="ai_thinking_xhigh">Baie hoog</string>
+  <string name="ai_thinking_max">Maksimum</string>
+</resources>

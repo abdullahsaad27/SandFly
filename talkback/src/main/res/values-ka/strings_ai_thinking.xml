@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">მსჯელობის დონე</string>
+  <string name="ai_thinking_minimal">მინიმალური</string>
+  <string name="ai_thinking_low">დაბალი</string>
+  <string name="ai_thinking_medium">საშუალო</string>
+  <string name="ai_thinking_high">მაღალი</string>
+  <string name="ai_thinking_xhigh">ძალიან მაღალი</string>
+  <string name="ai_thinking_max">მაქსიმალური</string>
+</resources>

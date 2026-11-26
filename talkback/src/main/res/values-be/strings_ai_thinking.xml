@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Узровень разважання</string>
+  <string name="ai_thinking_minimal">Мінімальны</string>
+  <string name="ai_thinking_low">Нізкі</string>
+  <string name="ai_thinking_medium">Сярэдні</string>
+  <string name="ai_thinking_high">Высокі</string>
+  <string name="ai_thinking_xhigh">Вельмі высокі</string>
+  <string name="ai_thinking_max">Максімальны</string>
+</resources>

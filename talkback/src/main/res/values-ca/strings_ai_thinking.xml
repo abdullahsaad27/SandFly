@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Nivell de raonament</string>
+  <string name="ai_thinking_minimal">Mínim</string>
+  <string name="ai_thinking_low">Baix</string>
+  <string name="ai_thinking_medium">Mitjà</string>
+  <string name="ai_thinking_high">Alt</string>
+  <string name="ai_thinking_xhigh">Molt alt</string>
+  <string name="ai_thinking_max">Màxim</string>
+</resources>

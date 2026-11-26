@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ระดับการคิด</string>
+  <string name="ai_thinking_minimal">ต่ำสุด</string>
+  <string name="ai_thinking_low">ต่ำ</string>
+  <string name="ai_thinking_medium">ปานกลาง</string>
+  <string name="ai_thinking_high">สูง</string>
+  <string name="ai_thinking_xhigh">สูงมาก</string>
+  <string name="ai_thinking_max">สูงสุด</string>
+</resources>

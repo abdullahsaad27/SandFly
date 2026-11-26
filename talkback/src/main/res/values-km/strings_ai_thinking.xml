@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">កម្រិតនៃការគិត</string>
+  <string name="ai_thinking_minimal">អប្បបរមា</string>
+  <string name="ai_thinking_low">ទាប</string>
+  <string name="ai_thinking_medium">មធ្យម</string>
+  <string name="ai_thinking_high">ខ្ពស់</string>
+  <string name="ai_thinking_xhigh">ខ្ពស់ណាស់</string>
+  <string name="ai_thinking_max">អតិបរមា</string>
+</resources>

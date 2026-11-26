@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Arutlemise tase</string>
+  <string name="ai_thinking_minimal">Minimaalne</string>
+  <string name="ai_thinking_low">Madal</string>
+  <string name="ai_thinking_medium">Keskmine</string>
+  <string name="ai_thinking_high">Kõrge</string>
+  <string name="ai_thinking_xhigh">Väga kõrge</string>
+  <string name="ai_thinking_max">Maksimaalne</string>
+</resources>

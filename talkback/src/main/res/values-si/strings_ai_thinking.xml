@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">සිතීමේ මට්ටම</string>
+  <string name="ai_thinking_minimal">අවම</string>
+  <string name="ai_thinking_low">අඩු</string>
+  <string name="ai_thinking_medium">මධ්‍යම</string>
+  <string name="ai_thinking_high">ඉහළ</string>
+  <string name="ai_thinking_xhigh">ඉතා ඉහළ</string>
+  <string name="ai_thinking_max">උපරිම</string>
+</resources>

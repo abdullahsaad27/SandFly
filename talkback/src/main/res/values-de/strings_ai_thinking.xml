@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Denkstufe</string>
+  <string name="ai_thinking_minimal">Minimal</string>
+  <string name="ai_thinking_low">Niedrig</string>
+  <string name="ai_thinking_medium">Mittel</string>
+  <string name="ai_thinking_high">Hoch</string>
+  <string name="ai_thinking_xhigh">Sehr hoch</string>
+  <string name="ai_thinking_max">Maximal</string>
+</resources>

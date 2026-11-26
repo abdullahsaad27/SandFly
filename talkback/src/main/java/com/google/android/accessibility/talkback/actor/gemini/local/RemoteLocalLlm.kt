@@ -152,7 +152,10 @@ class RemoteLocalLlm(
         putModel(this)
         putString(LocalModelService.KEY_PROMPT, prompt)
         if (model.supportsThinking) {
-          putString(LocalModelService.KEY_THINKING_LEVEL, AiThinkingLevel.read(prefs).id)
+          val wanted = AiThinkingLevel.read(prefs)
+          if (wanted in AiThinkingLevel.localLevels(model)) {
+            putString(LocalModelService.KEY_THINKING_LEVEL, wanted.id)
+          }
         }
         imageFile?.let { putString(LocalModelService.KEY_IMAGE_PATH, it.path) }
       }

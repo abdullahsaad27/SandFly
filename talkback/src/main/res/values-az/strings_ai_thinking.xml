@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Düşünmə səviyyəsi</string>
+  <string name="ai_thinking_minimal">Minimum</string>
+  <string name="ai_thinking_low">Aşağı</string>
+  <string name="ai_thinking_medium">Orta</string>
+  <string name="ai_thinking_high">Yüksək</string>
+  <string name="ai_thinking_xhigh">Çox yüksək</string>
+  <string name="ai_thinking_max">Maksimum</string>
+</resources>

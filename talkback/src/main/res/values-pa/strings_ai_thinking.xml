@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">ਸੋਚਣ ਦਾ ਪੱਧਰ</string>
+  <string name="ai_thinking_minimal">ਘੱਟੋ-ਘੱਟ</string>
+  <string name="ai_thinking_low">ਘੱਟ</string>
+  <string name="ai_thinking_medium">ਦਰਮਿਆਨਾ</string>
+  <string name="ai_thinking_high">ਉੱਚਾ</string>
+  <string name="ai_thinking_xhigh">ਬਹੁਤ ਉੱਚਾ</string>
+  <string name="ai_thinking_max">ਵੱਧ ਤੋਂ ਵੱਧ</string>
+</resources>

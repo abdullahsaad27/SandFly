@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">চিন্তার স্তর</string>
+  <string name="ai_thinking_minimal">ন্যূনতম</string>
+  <string name="ai_thinking_low">নিম্ন</string>
+  <string name="ai_thinking_medium">মাঝারি</string>
+  <string name="ai_thinking_high">উচ্চ</string>
+  <string name="ai_thinking_xhigh">খুব উচ্চ</string>
+  <string name="ai_thinking_max">সর্বোচ্চ</string>
+</resources>

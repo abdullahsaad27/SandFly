@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Izinga lokucabanga</string>
+  <string name="ai_thinking_minimal">Elincane kakhulu</string>
+  <string name="ai_thinking_low">Eliphansi</string>
+  <string name="ai_thinking_medium">Elimaphakathi</string>
+  <string name="ai_thinking_high">Eliphezulu</string>
+  <string name="ai_thinking_xhigh">Eliphezulu kakhulu</string>
+  <string name="ai_thinking_max">Eliphezulu kunawo wonke</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Mulohaza yuritish darajasi</string>
+  <string name="ai_thinking_minimal">Eng past</string>
+  <string name="ai_thinking_low">Past</string>
+  <string name="ai_thinking_medium">Oʻrtacha</string>
+  <string name="ai_thinking_high">Yuqori</string>
+  <string name="ai_thinking_xhigh">Juda yuqori</string>
+  <string name="ai_thinking_max">Eng yuqori</string>
+</resources>

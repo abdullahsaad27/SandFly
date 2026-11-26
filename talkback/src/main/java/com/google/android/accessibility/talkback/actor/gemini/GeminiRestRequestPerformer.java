@@ -277,22 +277,9 @@ public class GeminiRestRequestPerformer {
     return (int) Math.max(MIN_TIMEOUT_MS, Math.min(TIMEOUT_MS, TOTAL_TIMEOUT_MS - elapsedMs));
   }
 
-  /**
-   * Returns a copy of [postData] asking [model] to think as little as it can, which is most of the
-   * time a thinking model takes, or [postData] itself for a model that doesn't think. Gemini 2.5
-   * takes a thinking budget, which 0 turns off; Gemini 3 and later, and the -latest names, take a
-   * thinking level, whose least is minimal.
-   */
+  /** Asks for SandFly's quick default when this model supports it. */
   static JSONObject withLeastThinking(JSONObject postData, String model) throws JSONException {
-    JSONObject thinkingConfig;
-    if (model.startsWith("gemini-2.5")) {
-      thinkingConfig = new JSONObject().put("thinkingBudget", 0);
-    } else if (model.startsWith("gemini-1") || model.startsWith("gemini-2.0")) {
-      return postData;
-    } else {
-      thinkingConfig = new JSONObject().put("thinkingLevel", "minimal");
-    }
-    return withThinkingConfig(postData, thinkingConfig);
+    return withThinkingConfig(postData, AiThinkingLevel.automaticGeminiConfig(model));
   }
 
   private static JSONObject withThinkingConfig(JSONObject postData, @Nullable JSONObject thinkingConfig)

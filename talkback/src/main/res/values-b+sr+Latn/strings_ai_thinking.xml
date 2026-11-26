@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_pref_ai_thinking_level">Nivo rasuđivanja</string>
+  <string name="ai_thinking_minimal">Minimalan</string>
+  <string name="ai_thinking_low">Nizak</string>
+  <string name="ai_thinking_medium">Srednji</string>
+  <string name="ai_thinking_high">Visok</string>
+  <string name="ai_thinking_xhigh">Veoma visok</string>
+  <string name="ai_thinking_max">Maksimalan</string>
+</resources>

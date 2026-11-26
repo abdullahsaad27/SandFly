@@ -31,7 +31,6 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.FileProvider
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
@@ -65,7 +64,6 @@ object ImageSharer {
 
   private const val FILE_PREFIX = "SandFly-"
   private const val FILE_SUFFIX = ".png"
-  private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".providers.FileProvider"
 
   // How long the app on screen gets to redraw without the focus indicator.
   private const val REDRAW_MS = 150L
@@ -240,7 +238,7 @@ object ImageSharer {
       for (old in oldFiles(dir.listFiles())) {
         old.delete()
       }
-      return FileProvider.getUriForFile(context, AUTHORITY, file)
+      return FileProvider.getUriForFile(context, providerAuthority(context), file)
     } catch (e: IOException) {
       LogUtils.w(TAG, "Could not save the shared image: %s", e)
     } catch (e: IllegalArgumentException) {
@@ -288,8 +286,15 @@ object ImageSharer {
     } catch (e: ActivityNotFoundException) {
       LogUtils.w(TAG, "No share sheet: %s", e)
       request.speak.accept(request.service.getString(R.string.share_image_failed))
+    } catch (e: SecurityException) {
+      LogUtils.w(TAG, "Could not grant access to the shared image: %s", e)
+      request.speak.accept(request.service.getString(R.string.share_image_failed))
     }
   }
+
+  @VisibleForTesting
+  internal fun providerAuthority(context: Context): String =
+    context.packageName + ".providers.FileProvider"
 
   /** Returns the name of a file saved at [timeMillis], which sorts by time. */
   @VisibleForTesting
