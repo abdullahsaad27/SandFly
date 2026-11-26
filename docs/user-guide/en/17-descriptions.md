@@ -171,7 +171,7 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 3. Choose **Download model**, which shows the size of the download. On mobile data, SandFly asks first.
 4. When the download finishes, turn on **Use on-device AI**.
 
-**Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
+**Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. **LFM3-VL 2B** is available as an experimental model for image and screen descriptions. Experimental models may not work well.
 
 While the model downloads, the item shows how far it is and the time left, and SandFly announces each quarter of the download and "Model downloaded" at the end. A notification shows the progress. Tap the item to stop; the download continues where it stopped when you start it again. SandFly checks the downloaded file and deletes it if it doesn't match the model.
 
