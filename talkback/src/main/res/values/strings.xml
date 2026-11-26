@@ -6604,4 +6604,20 @@
   <string name="cyrillic_text_model_missing">No text recognition model for <xliff:g id="language" example="Russian">%1$s</xliff:g>. Download it in Image and screen descriptions, Cyrillic text recognition.</string>
   <!-- Cyrillic text recognition settings: shown under a language when the server that has the text recognition models refused the download. [CHAR LIMIT=NONE] -->
   <string name="cyrillic_text_model_error_http">The download server did not accept the request. Try again later.</string>
+  <!-- Name and choices for how much a supported AI model reasons before answering. -->
+  <string name="title_pref_ai_thinking_level">Thinking level</string>
+  <string-array name="pref_ai_thinking_level_entries">
+    <item>Automatic</item>
+    <item>Off, or minimum if required</item>
+    <item>Low</item>
+    <item>Medium</item>
+    <item>High</item>
+  </string-array>
+  <string-array name="pref_ai_thinking_level_values" translatable="false">
+    <item>auto</item>
+    <item>off</item>
+    <item>low</item>
+    <item>medium</item>
+    <item>high</item>
+  </string-array>
 </resources>

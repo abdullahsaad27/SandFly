@@ -29,6 +29,7 @@ import android.os.Messenger
 import android.os.RemoteException
 import android.util.Log
 import com.google.android.accessibility.talkback.acceleration.Accelerators
+import com.google.android.accessibility.talkback.actor.gemini.AiThinkingLevel
 import com.google.android.accessibility.talkback.report.ProblemReportSender
 import java.io.File
 import java.util.concurrent.Executors
@@ -136,6 +137,7 @@ class LocalModelService : Service() {
             data.getString(KEY_PROMPT).orEmpty(),
             jpeg,
             isCancelled = { requests.isCancelled(id) },
+            thinkingLevel = AiThinkingLevel.fromId(data.getString(KEY_THINKING_LEVEL)),
             onLoading = { sendStage(replyTo, id, ModelStage.LOADING) },
             onLoaded = { sendStage(replyTo, id, ModelStage.PROCESSING) },
           )
@@ -271,6 +273,7 @@ class LocalModelService : Service() {
     const val KEY_PROCESSOR = "processor"
     const val KEY_MAX_TOKENS = "max_tokens"
     const val KEY_PROMPT = "prompt"
+    const val KEY_THINKING_LEVEL = "thinking_level"
 
     /** False to load without checking for free memory, to test running out. */
     const val KEY_CHECK_MEMORY = "check_memory"

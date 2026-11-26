@@ -23,8 +23,11 @@ import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
+import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.ThinkingConfig
+import com.google.android.accessibility.talkback.actor.gemini.AiThinkingLevel
 import com.google.android.accessibility.talkback.dictation.ModelRetention
 import java.io.File
 import java.util.concurrent.Executors
@@ -49,6 +52,7 @@ class LiteRtLmLocalLlm(
   private val beforeLoad: () -> Unit = {},
 ) : LocalLlm {
   private val cacheDir = context.cacheDir.path
+  private val model = LocalModel.entries.firstOrNull { it.localFileName == modelFile.name }
   private val generateLock = Any()
   private val unloader =
     Executors.newSingleThreadScheduledExecutor { runnable ->
@@ -78,6 +82,7 @@ class LiteRtLmLocalLlm(
     isCancelled: () -> Boolean,
     onLoading: () -> Unit = {},
     onLoaded: () -> Unit = {},
+    thinkingLevel: AiThinkingLevel = AiThinkingLevel.AUTO,
   ): String =
     synchronized(generateLock) {
       unloadTask?.cancel(false)
@@ -91,14 +96,29 @@ class LiteRtLmLocalLlm(
         val contents =
           if (jpeg != null) Contents.of(Content.ImageBytes(jpeg), Content.Text(prompt))
           else Contents.of(prompt)
+        val extraContext =
+          if (thinkingLevel == AiThinkingLevel.AUTO) emptyMap()
+          else mapOf("enable_thinking" to (thinkingLevel != AiThinkingLevel.OFF))
+        val thinkingConfig =
+          if (thinkingLevel == AiThinkingLevel.AUTO) null
+          else {
+            val budget =
+              if (thinkingLevel == AiThinkingLevel.OFF || model?.supportsThinkingBudget == true)
+                thinkingLevel.localTokenBudget else -1
+            ThinkingConfig(thinkingLevel != AiThinkingLevel.OFF, budget)
+          }
+        val config = ConversationConfig(extraContext = extraContext, thinkingConfig = thinkingConfig)
         val answer =
-          loaded.createConversation().use { current ->
+          loaded.createConversation(config).use { current ->
             conversation = current
             if (isCancelled()) throw LocalLlmCancelledException()
             current.sendMessage(contents).toString()
           }
-        Log.i(TAG, "Answered in ${SystemClock.elapsedRealtime() - started} ms (load $loadMs ms)")
-        answer
+        Log.i(
+          TAG,
+          "Answered in ${SystemClock.elapsedRealtime() - started} ms (load $loadMs ms, thinking ${thinkingLevel.id})",
+        )
+        if (thinkingLevel == AiThinkingLevel.OFF) answer else model?.finalAnswer(answer) ?: answer
       } catch (e: LocalLlmCancelledException) {
         throw e
       } catch (e: LocalLlmMemoryException) {

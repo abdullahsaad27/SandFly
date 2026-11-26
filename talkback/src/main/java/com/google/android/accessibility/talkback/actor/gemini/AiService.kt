@@ -133,7 +133,11 @@ object AiService {
       is String -> content
       is JSONArray ->
         (0 until content.length())
-          .mapNotNull { content.optJSONObject(it)?.optString("text")?.ifEmpty { null } }
+          .mapNotNull { index ->
+            content.optJSONObject(index)?.takeIf {
+              it.optString("type", "text") == "text"
+            }?.optString("text")?.ifEmpty { null }
+          }
           .joinToString("")
       else -> ""
     }

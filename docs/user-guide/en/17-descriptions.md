@@ -198,6 +198,16 @@ The model loads on the first request and runs in its own process. Before it load
 
 ### Model settings {#descriptions-model-settings}
 
+**Thinking level** is in **AI services**. **Automatic** keeps SandFly's existing model settings.
+**Off, or minimum if required** turns thinking off where available and requests the lowest
+supported level where thinking is required. **Low**, **Medium**, and **High** request increasing
+amounts of reasoning when the model can control it. Some models offer only an on/off switch
+or fewer levels. The setting applies to the local Gemma 4 and experimental LFM3-VL 2B models, as well
+as supported models on Gemini, OpenAI, OpenRouter, Ollama, Claude, Mistral, Groq, DeepSeek, Qwen and
+Kimi. LFM3-VL 2B supports switching thinking off. Its current model file uses the same thinking
+mode for **Low**, **Medium**, and **High**. Models without a known thinking control use their
+usual settings. The setting takes effect on the next description.
+
 These two settings are in **AI services** and in **Typing** > **Dictation**, and apply to on-device AI models and to the speech recognition models of dictation:
 
 - **Keep recognition models loaded**: how long models stay in memory after use: **Unload after use** (the default), **5 minutes**, **15 minutes**, **30 minutes** or **Until SandFly stops**. The on-device AI model always stays loaded for at least 2 minutes after a request. With **Until SandFly stops**, the on-device AI model loads when SandFly starts.

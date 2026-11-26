@@ -56,8 +56,9 @@ internal class AiServiceRequestPerformer(context: Context) {
       failLater(callback, GeminiFailure.other("The AI service address must start with https"))
       return
     }
-    val sandflyPro =
-      AiProvider.active(SharedPreferencesUtils.getSharedPreferences(appContext)) == AiProvider.SANDFLY_PRO
+    val prefs = SharedPreferencesUtils.getSharedPreferences(appContext)
+    val provider = AiProvider.active(prefs).takeIf { it.addressOf(prefs) == address }
+    val sandflyPro = provider == AiProvider.SANDFLY_PRO
     if (sandflyPro) {
       SandflyAi.features?.aiServiceUnavailable(appContext)?.let {
         failLater(callback, GeminiFailure.spoken(it))
@@ -66,7 +67,9 @@ internal class AiServiceRequestPerformer(context: Context) {
     }
     val chatRequest =
       try {
-        AiService.toChatRequest(geminiRequest, model)
+        AiService.toChatRequest(geminiRequest, model).also {
+          AiThinkingLevel.read(prefs).applyToChat(it, provider, model)
+        }
       } catch (e: JSONException) {
         failLater(callback, GeminiFailure.other("Could not make the request: $e"))
         return

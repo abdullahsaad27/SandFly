@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.actor.gemini;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -34,6 +35,7 @@ import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils.Gem
 import com.google.android.accessibility.talkback.network.NetworkForeground;
 import com.google.android.accessibility.talkback.report.AiResponseReport;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.common.collect.ImmutableList;
 import java.io.File;
 import java.util.HashMap;
@@ -87,12 +89,14 @@ public class GeminiRestRequestPerformer {
   }
 
   private final RequestQueue requestQueue;
+  private final SharedPreferences prefs;
   private final Handler handler = new Handler(Looper.getMainLooper());
   /** Marks the retries waiting to be sent, so that cancelling drops them. */
   private final Object retryToken = new Object();
 
   public GeminiRestRequestPerformer(Context context) {
     requestQueue = sharedQueue(context);
+    prefs = SharedPreferencesUtils.getSharedPreferences(context.getApplicationContext());
   }
 
   private static @Nullable RequestQueue sharedQueue;
@@ -156,7 +160,14 @@ public class GeminiRestRequestPerformer {
       return;
     }
     send(
-        urls, apiKey, postData, loggingFailures(unloggedCallback), 0, 0, SystemClock.uptimeMillis());
+        urls,
+        apiKey,
+        postData,
+        loggingFailures(unloggedCallback),
+        AiThinkingLevel.read(prefs),
+        0,
+        0,
+        SystemClock.uptimeMillis());
   }
 
   private void send(
@@ -164,16 +175,21 @@ public class GeminiRestRequestPerformer {
       String apiKey,
       JSONObject postData,
       GeminiRestResponseCallback callback,
+      AiThinkingLevel thinkingLevel,
       int model,
       int round,
       long firstAt) {
     String url = urls.get(model);
     String modelName = modelOf(url);
-    boolean thinkingSetting = !modelsWithoutThinkingSetting.contains(modelName);
+    String thinkingKey = modelName + ":" + thinkingLevel.getId();
+    boolean thinkingSetting = !modelsWithoutThinkingSetting.contains(thinkingKey);
     JSONObject body = postData;
     if (thinkingSetting) {
       try {
-        body = withLeastThinking(postData, modelName);
+        body =
+            thinkingLevel == AiThinkingLevel.AUTO
+                ? withLeastThinking(postData, modelName)
+                : withThinkingConfig(postData, thinkingLevel.geminiConfig(modelName));
       } catch (JSONException e) {
         thinkingSetting = false;
       }
@@ -202,8 +218,8 @@ public class GeminiRestRequestPerformer {
                     "%s, asking again without the thinking setting: %s",
                     modelName,
                     failure.getLogMessage());
-                modelsWithoutThinkingSetting.add(modelName);
-                send(urls, apiKey, postData, callback, model, round, firstAt);
+                modelsWithoutThinkingSetting.add(thinkingKey);
+                send(urls, apiKey, postData, callback, thinkingLevel, model, round, firstAt);
                 return;
               }
               boolean busy = kind == GeminiFailure.Kind.BUSY;
@@ -214,13 +230,14 @@ public class GeminiRestRequestPerformer {
               if (another && model + 1 < urls.size() && now - firstAt < RETRY_WINDOW_MS) {
                 LogUtils.w(
                     TAG, "%s, asking the next model: %s", modelName, failure.getLogMessage());
-                send(urls, apiKey, postData, callback, model + 1, round, firstAt);
+                send(urls, apiKey, postData, callback, thinkingLevel, model + 1, round, firstAt);
                 return;
               }
               if (busy && round < BUSY_RETRY_DELAYS_MS.length && now - firstAt < RETRY_WINDOW_MS) {
                 LogUtils.w(TAG, "Gemini is busy, asking again: %s", failure.getLogMessage());
                 handler.postAtTime(
-                    () -> send(urls, apiKey, postData, callback, 0, round + 1, firstAt),
+                    () ->
+                        send(urls, apiKey, postData, callback, thinkingLevel, 0, round + 1, firstAt),
                     retryToken,
                     now + BUSY_RETRY_DELAYS_MS[round]);
                 return;
@@ -274,6 +291,14 @@ public class GeminiRestRequestPerformer {
       return postData;
     } else {
       thinkingConfig = new JSONObject().put("thinkingLevel", "minimal");
+    }
+    return withThinkingConfig(postData, thinkingConfig);
+  }
+
+  private static JSONObject withThinkingConfig(JSONObject postData, @Nullable JSONObject thinkingConfig)
+      throws JSONException {
+    if (thinkingConfig == null) {
+      return postData;
     }
     JSONObject copy = new JSONObject(postData.toString());
     JSONObject generationConfig = copy.optJSONObject("generationConfig");

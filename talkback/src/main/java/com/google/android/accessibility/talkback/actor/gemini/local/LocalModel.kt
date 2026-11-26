@@ -53,7 +53,17 @@ data class LocalModel(
    * plain sentences.
    */
   val writesJson: Boolean = false,
+  /** Whether the published chat template accepts enable_thinking. */
+  val supportsThinking: Boolean = false,
+  /** The runtime can limit the thought independently of the answer. */
+  val supportsThinkingBudget: Boolean = supportsThinking,
+  /** End of a thought whose opening marker is already in the prompt. */
+  private val thoughtEndMarker: String? = null,
 ) {
+  /** Some templates start the thought before generation, so LiteRT can return it as answer text. */
+  internal fun finalAnswer(text: String): String =
+    thoughtEndMarker?.let { text.substringAfter(it).trimStart() } ?: text
+
   val localFileName: String
     get() = localName ?: "$id.litertlm"
 
@@ -80,6 +90,7 @@ data class LocalModel(
       note = "Recommended. Best answers for its size.",
       maxTokens = 6144,
       writesJson = true,
+      supportsThinking = true,
     ),
     LocalModel(
       id = "e4b",
@@ -94,6 +105,7 @@ data class LocalModel(
       note = "Better answers, slower. Needs a phone with a lot of memory.",
       maxTokens = 6144,
       writesJson = true,
+      supportsThinking = true,
     ),
     LocalModel(
       id = "gemma4-12b",
@@ -108,6 +120,7 @@ data class LocalModel(
       maxTokens = 6144,
       experimental = true,
       writesJson = true,
+      supportsThinking = true,
     ),
     LocalModel(
       id = "smolvlm2-500m",
@@ -187,6 +200,11 @@ data class LocalModel(
       sha256 = "94ae3287c3fd09983dc549d16e81404fc0d8d47a37f4ccc3247b0b8e0a6959d0",
       minTotalRamGib = 6,
       note = "Vision model with a 2,048-token context.",
+      supportsThinking = true,
+      // This template opens the thought in the prompt. LiteRT does not count those output tokens
+      // towards its thinking budget, but can still disable thinking through the template.
+      supportsThinkingBudget = false,
+      thoughtEndMarker = "</think>",
       license = "LFM Open License 1.0",
       experimental = true,
     ),
@@ -413,6 +431,7 @@ data class LocalModel(
       experimental = true,
       npuChip = Accelerators.TENSOR_G5,
       writesJson = true,
+      supportsThinking = true,
     ),
     LocalModel(
       id = "e2b-tensor-g6",
@@ -428,6 +447,7 @@ data class LocalModel(
       experimental = true,
       npuChip = Accelerators.TENSOR_G6,
       writesJson = true,
+      supportsThinking = true,
     ),
     LocalModel(
       id = "fastvlm-0.5b-sm8750",

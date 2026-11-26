@@ -31,6 +31,7 @@ import android.os.RemoteException
 import android.os.SystemClock
 import android.util.Log
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.actor.gemini.AiThinkingLevel
 import com.google.android.accessibility.talkback.dictation.ModelRetention
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.File
@@ -150,6 +151,9 @@ class RemoteLocalLlm(
       request.data.apply {
         putModel(this)
         putString(LocalModelService.KEY_PROMPT, prompt)
+        if (model.supportsThinking) {
+          putString(LocalModelService.KEY_THINKING_LEVEL, AiThinkingLevel.read(prefs).id)
+        }
         imageFile?.let { putString(LocalModelService.KEY_IMAGE_PATH, it.path) }
       }
       // When that process already stopped, no answer will come.
