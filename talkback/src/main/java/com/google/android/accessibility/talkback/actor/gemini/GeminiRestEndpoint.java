@@ -102,7 +102,8 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
               return kotlin.Unit.INSTANCE;
             },
             failure -> failure.userMessage(context),
-            packageName -> appName(context, packageName));
+            packageName -> appName(context, packageName),
+            () -> context.getResources().getConfiguration().getLocales().get(0));
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
   }
 

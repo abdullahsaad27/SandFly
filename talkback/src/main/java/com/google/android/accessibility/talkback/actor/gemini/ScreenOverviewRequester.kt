@@ -71,6 +71,7 @@ internal class ScreenOverviewRequester(
   private val describeFailure: (GeminiFailure) -> String? = { null },
   /** The name of the app with the package name given, or null when it is not known. */
   private val appName: (CharSequence) -> String? = { null },
+  private val responseLocale: () -> Locale = { Locale.getDefault() },
 ) {
   private val parser = Parser()
 
@@ -87,12 +88,7 @@ internal class ScreenOverviewRequester(
     val prompt =
       if (instructions == null) {
         val app = command.focusedNode.packageName?.let(appName)
-        val appLine = if (app.isNullOrBlank()) "" else "The app is $app.\n\n"
-        val textLine =
-          if (tree.texts.isEmpty()) ""
-          else "\n$PLAIN_OVERVIEW_TEXTS ${tree.texts.joinToString("; ")}"
-        "$PLAIN_OVERVIEW_START\n\n$appLine$PLAIN_OVERVIEW_INSTRUCTIONS\n${languageInstruction()}" +
-          textLine
+        plainOverviewPrompt(app, tree.texts)
       } else {
         "$instructions\n${languageInstruction()}\n\nNodes:\n${nodes(tree, style)}"
       }
@@ -278,8 +274,25 @@ internal class ScreenOverviewRequester(
   private fun nodeList(tree: AccessibilityTree, style: PromptStyle): String =
     (tree as? ScreenTree)?.let { nodes(it, style) }.orEmpty()
 
+  private fun plainOverviewPrompt(app: String?, labels: List<String>): String {
+    val locale = responseLocale()
+    if (locale.language == "ar") {
+      // With English screen text, small local models can follow the language of the prompt
+      // instead of the English instruction asking for an Arabic description.
+      return buildString {
+        append(ARABIC_PLAIN_OVERVIEW)
+        if (!app.isNullOrBlank()) append("\nاسم التطبيق $app.")
+        if (labels.isNotEmpty()) append("\nالنص الظاهر على الشاشة: ${labels.joinToString("; ")}")
+      }
+    }
+    val appLine = if (app.isNullOrBlank()) "" else "The app is $app.\n\n"
+    val textLine = if (labels.isEmpty()) "" else "\n$PLAIN_OVERVIEW_TEXTS ${labels.joinToString("; ")}"
+    return "$PLAIN_OVERVIEW_START\n\n$appLine$PLAIN_OVERVIEW_INSTRUCTIONS\n${languageInstruction()}" +
+      textLine
+  }
+
   private fun languageInstruction(): String =
-    "Write all text in ${Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)}. " +
+    "Write all text in ${responseLocale().getDisplayLanguage(Locale.ENGLISH)}. " +
       "Do not use markdown."
 
   companion object {
@@ -346,6 +359,10 @@ Reply with only a JSON object with one field, "answer": a short plain answer to 
 Example: {"answer": "The Send button is at the bottom right."}"""
 
     // No example: small models copy it instead of describing the screen.
+    private const val ARABIC_PLAIN_OVERVIEW =
+      "صف محتوى الشاشة بالعربية في جملتين قصيرتين. اذكر ما يظهر فقط. " +
+        "اكتب الوصف بالعربية، وأبقِ أسماء الأزرار عند ذكرها كما تظهر."
+
     private const val PLAIN_OVERVIEW_START = "You describe a phone screen for a blind person."
     private const val PLAIN_OVERVIEW_INSTRUCTIONS =
       "In 2 sentences, say what this screen shows. Only say what you can see. Do not guess. " +

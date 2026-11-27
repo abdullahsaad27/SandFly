@@ -25,6 +25,7 @@ import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.Finish
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModel
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse
 import com.google.protobuf.ByteString
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -106,6 +107,27 @@ class ScreenOverviewRequesterTest {
 
   @Test
   fun plainOverviewNamesTheAppAndListsTheTextOnlyToCopy() {
+    val (prompt, result) = describeScreen(Locale.ENGLISH)
+
+    assertTrue(prompt.contains("The app is Tailscale."))
+    assertFalse(prompt.contains("Nodes:"))
+    assertTrue(prompt.endsWith("copy its text exactly from this list: Connected"))
+    assertEquals(
+      "The Tailscale app shows two connected devices.",
+      (result as OverviewResponse.Success).overview.summary,
+    )
+  }
+
+  @Test
+  fun arabicOverviewAsksInArabicAndPreservesEnglishScreenLabels() {
+    val (prompt, _) = describeScreen(Locale.forLanguageTag("ar-AE"))
+
+    assertTrue(prompt.startsWith("صف محتوى الشاشة بالعربية"))
+    assertTrue(prompt.contains("اسم التطبيق Tailscale."))
+    assertTrue(prompt.endsWith("النص الظاهر على الشاشة: Connected"))
+  }
+
+  private fun describeScreen(locale: Locale): Pair<String, OverviewResponse> {
     var request: JSONObject? = null
     var result: OverviewResponse? = null
     val node = AccessibilityNodeInfoCompat.obtain().apply {
@@ -125,6 +147,7 @@ class ScreenOverviewRequesterTest {
           )
         },
         appName = { if (it == "com.tailscale.ipn") "Tailscale" else null },
+        responseLocale = { locale },
       )
       .requestOverview(
         GeminiCommand.ScreenOverview(
@@ -142,14 +165,7 @@ class ScreenOverviewRequesterTest {
         JSONArray(),
       )
 
-    val prompt = prompt(request!!)
-    assertTrue(prompt.contains("The app is Tailscale."))
-    assertFalse(prompt.contains("Nodes:"))
-    assertTrue(prompt.endsWith("copy its text exactly from this list: Connected"))
-    assertEquals(
-      "The Tailscale app shows two connected devices.",
-      (result as OverviewResponse.Success).overview.summary,
-    )
+    return prompt(request!!) to checkNotNull(result)
   }
 
   @Test
